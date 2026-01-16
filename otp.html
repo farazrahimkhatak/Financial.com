@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification - New World Financial Services</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Image */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("image/image.1.png");
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        /* Blue Overlay */
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(1, 13, 32, 0.85);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(3px);
+            z-index: 1;
+        }
+
+        /* Main container center */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .otp-card {
+            background: rgba(9, 41, 92, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            width: 672px;
+            height: 479px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.5);
+            flex-shrink: 0;
+        }
+       
+        .logo-icon svg {
+            width: 45px;
+            height: 45px;
+            fill: white;
+        }
+
+        .logo-text {
+            color: white;
+            flex-shrink: 0;
+            margin-top: 100PX;
+            margin-left: -100px;
+        }
+
+        /* Title */
+        .title-text h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* OTP Input */
+        .otp-input-wrapper {
+            position: relative;
+        }
+
+        .otp-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            padding: 14px 18px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .otp-input::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        /* Back Link */
+        .back-link {
+            text-align: center;
+        }
+
+        .back-link a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .back-link a:hover {
+            color: white;
+        }
+
+        .back-link span {
+            font-weight: 600;
+        }
+
+        /* Verify Button */
+        .btn-verify {
+            width: 100%;
+            background: white;
+            color: #09295C;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-verify:hover {
+            background: #f0f9ff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Info Text */
+        .info-text {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width:768px) {
+            .otp-card {
+                padding: 35px 30px;
+            }
+
+            .title-text h1 {
+                font-size: 1.6rem;
+            }
+
+            .logo-box {
+                width: 55px;
+                height: 55px;
+            }
+
+            .logo-text img {
+                height: 24px;
+            }
+        }
+
+        @media (max-width:576px) {
+            .otp-card {
+                padding: 30px 25px;
+            }
+
+            .title-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo-box {
+                width: 50px;
+                height: 50px;
+            }
+
+            .logo-text img {
+                height: 22px;
+            }
+
+            .otp-input {
+                font-size: 0.95rem;
+                padding: 12px 16px;
+            }
+
+            .btn-verify {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width:400px) {
+            .otp-card {
+                padding: 25px 20px;
+            }
+
+            .title-text h1 {
+                font-size: 1.4rem;
+            }
+
+            .logo-box {
+                width: 45px;
+                height: 45px;
+            }
+
+            .logo-text img {
+                height: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+        <div class="otp-card">
+
+            <!-- Logo Section left aligned -->
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <img src="image/image.logo.png" alt="Logo">
+                </div>
+                <div class="logo-text">
+                    <img src="image/NEW WORLD FINANCIAL GROUP (1).png" alt="Text Logo">
+                </div>
+            </div>
+
+            <!-- Title -->
+            <div class="title-text">
+                <h1>OTP Verification</h1>
+            </div>
+
+            <!-- OTP Input -->
+            <div class="otp-input-wrapper">
+                <input type="text" class="otp-input" placeholder="Enter OTP" maxlength="6" pattern="[0-9]*"
+                    inputmode="numeric" id="otpInput">
+            </div>
+
+            <!-- Back to Login -->
+            <div class="back-link">
+                <a href="login.html">Back to <span>Login</span></a>
+            </div>
+
+             <div class="back-link">
+                <a href="Forget.html">Fotget <span>Password</span></a>
+            </div>
+
+
+            <!-- Verify Button -->
+            <button type="button" class="btn-verify">Verify Code</button>
+
+            <!-- Info Text -->
+            <p class="info-text">
+                Enter 6-digit OTP code sent to your registered email.
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const otpInput = document.getElementById('otpInput');
+            otpInput.focus();
+            otpInput.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, ''); });
+            document.querySelector('.btn-verify').addEventListener('click', function () {
+                const val = otpInput.value;
+                if (val.length === 6) { alert('Verifying OTP: ' + val); }
+                else { alert('Please enter complete 6-digit OTP'); }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

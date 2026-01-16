@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - New World Financial Group</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('image/image.1.png') center / cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231e3a8a" width="1200" height="800"/><g fill-opacity="0.06"><circle fill="%23fff" cx="150" cy="150" r="100"/><circle fill="%23fff" cx="900" cy="200" r="150"/><circle fill="%23fff" cx="350" cy="550" r="120"/><circle fill="%23fff" cx="1050" cy="650" r="100"/><rect fill="%23fff" x="80" y="380" width="150" height="120" rx="8"/><rect fill="%23fff" x="850" y="80" width="130" height="100" rx="8"/><rect fill="%23fff" x="550" y="420" width="120" height="160" rx="6"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        /* .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 520px;
+            background: rgba(1, 38, 102, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 45px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        } */
+        .container {
+            position: relative;
+            z-index: 1;
+
+            width: 672px;
+            /* FIXED WIDTH */
+            height: 562px;
+            /* FIXED HEIGHT */
+
+            background: rgba(1, 38, 102, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+
+            padding: 50px 45px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.5);
+            flex-shrink: 0;
+        }
+
+        .logo-icon svg {
+            width: 45px;
+            height: 45px;
+            fill: white;
+        }
+
+        .logo-text {
+            color: white;
+            flex-shrink: 0;
+            margin-top: 100PX;
+            margin-left: -100px;
+        }
+
+        .logo-text h2 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-text p {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            color: white;
+            font-size: 36px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            z-index: 1;
+        }
+
+        .input-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: rgba(255, 255, 255, 0.6);
+            fill: none;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        input[type="email"]:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .back-link a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: white;
+            color: #1e3c72;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-transform: capitalize;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: #f5f5f5;
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .info-text {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .helper-text {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 12px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .logo-text h2 {
+                font-size: 14px;
+            }
+
+            .logo-text p {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <!-- Laptop Image -->
+            <div class="logo-icon">
+                <img src="image/image.logo.png" alt="Laptop Logo">
+            </div>
+            <!-- Text Image -->
+            <div class="logo-text">
+                <img src="image/NEW WORLD FINANCIAL GROUP (1).png" alt="Company Text">
+            </div>
+        </div>
+        <h1>Forgot Password</h1>
+
+        <form id="forgotPasswordForm">
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <circle cx="12" cy="7" r="4" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <input type="email" id="email" placeholder="Registered Email" required>
+                </div>
+            </div>
+
+            <div class="back-link">
+                <a href="Login.html" id="backToLogin">Back to Login</a>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+
+            <div class="info-text">
+                Password is sent to the registered email
+            </div>
+
+            <div class="helper-text">
+                After clicking on submit button the password is sent to the registered<br>
+                email else show email not registered
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('forgotPasswordForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+
+            if (email) {
+                alert('Password reset link has been sent to: ' + email);
+            }
+        });
+
+        document.getElementById('backToLogin').addEventListener('click', function (e) {
+            e.preventDefault();
+            alert('Redirecting to login page...');
+        });
+    </script>
+</body>
+
+</html>

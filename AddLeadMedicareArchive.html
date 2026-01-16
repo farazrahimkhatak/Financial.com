@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Lead</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a2540 0%, #1a4d7a 50%, #2563a8 100%);
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: rgba(10, 30, 50, 0.95);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+            padding: 1.5rem 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            width: 250px;
+            left: 0;
+            top: 0;
+        }
+
+        /* ========================================
+           TOP LOGO SECTION (YAHAN LOGO LAGAYEN)
+           ======================================== */
+        .logo-container {
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: white;
+        }
+
+        .logo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* YAHAN APNI LOGO IMAGE LAGAYEN */
+            /* <img src="images/logo.png" alt="Logo"> */
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .hamburger-icon {
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Sidebar Menu */
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.3rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #4a90e2;
+        }
+
+        .sidebar-menu i {
+            font-size: 1rem;
+            width: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title h4 {
+            color: white;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .page-title p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        /* ========================================
+           USER AVATAR (YAHAN USER IMAGE LAGAYEN)
+           ======================================== */
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid white;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* YAHAN USER KI IMAGE LAGAYEN */
+            /* <img src="images/user-photo.jpg" alt="User"> */
+        }
+
+        .user-info h6 {
+            color: white;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .user-profile i {
+            color: white;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        /* Tabs */
+        .custom-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #ff6b6b;
+        }
+
+        .form-control,
+        .form-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.1);
+        }
+
+        .form-select option {
+            background: #1a4d7a;
+            color: white;
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: white;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            color: white;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* Date/Calendar Icon */
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+        }
+
+        /* Bottom Buttons */
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-custom {
+            padding: 0.8rem 3rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-archive {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+        }
+
+        .btn-archive:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        .btn-submit {
+            background: white;
+            border: 2px solid white;
+            color: #1a4d7a;
+        }
+
+        .btn-submit:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -250px;
+                transition: left 0.3s ease;
+                z-index: 1000;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .hamburger-icon {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-custom {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <!-- ========================================
+             LOGO SECTION (YAHAN LOGO LAGAYEN)
+             ======================================== -->
+        <div class="logo-container">
+            <i class="fas fa-bars hamburger-icon" id="hamburgerMenu"></i>
+            
+            <!-- LOGO IMAGE -->
+            <div class="logo-image">
+                <!-- YAHAN APNI LOGO IMAGE LAGAYEN -->
+                <img src="https://via.placeholder.com/50/4a90e2/ffffff?text=LOGO" alt="Logo">
+                <!-- APNA LOGO: <img src="images/my-logo.png" alt="Logo"> -->
+            </div>
+            
+            <!-- LOGO TEXT -->
+            <div class="logo-text">
+                NEW WORLD<br>
+                FINANCIAL GROUP
+            </div>
+        </div>
+
+        <!-- Menu -->
+        <ul class="sidebar-menu">
+            <li>
+                <a href="DashBord.html">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="UserCloserM.html">
+                    <i class="fas fa-users"></i>
+                    <span>User Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="AddLeadTT1.html" class="active">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Lead</span>
+                </a>
+            </li>
+            <li>
+                <a href="Sales.html">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Sales</span>
+                </a>
+            </li>
+            <li>
+                <a href="SalesDNF.html">
+                    <i class="fas fa-file-alt"></i>
+                    <span>DNF Entries</span>
+                </a>
+            </li>
+            <li>
+                <a href="Atandes.html">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="page-title">
+                <h4>Add Lead</h4>
+                <p>Monday, 04-2022</p>
+            </div>
+
+            <!-- ========================================
+                 USER PROFILE (YAHAN USER IMAGE LAGAYEN)
+                 ======================================== -->
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <!-- YAHAN USER KI IMAGE LAGAYEN -->
+                    <img src="https://ui-avatars.com/api/?name=Abbas+Bangash&background=4a90e2&color=fff&size=100" alt="User">
+                    <!-- APNI IMAGE: <img src="images/user-photo.jpg" alt="User"> -->
+                </div>
+                <div class="user-info">
+                    <h6>Abbas Bangash</h6>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <!-- Tabs -->
+            <div class="custom-tabs">
+                <button class="tab-btn active">Medicare</button>
+                <button class="tab-btn">Final Expense</button>
+            </div>
+
+            <!-- Form -->
+            <form id="addLeadForm">
+                <div class="form-grid">
+                    <!-- Customer First Name -->
+                    <div class="form-group">
+                        <label class="form-label">Customer First Name<span class="required">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter first name" required>
+                    </div>
+
+                    <!-- Customer Middle Name -->
+                    <div class="form-group">
+                        <label class="form-label">Customer Middle Name</label>
+                        <input type="text" class="form-control" placeholder="Enter middle name">
+                    </div>
+
+                    <!-- Customer Last Name -->
+                    <div class="form-group">
+                        <label class="form-label">Customer Last Name<span class="required">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter last name" required>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="form-group">
+                        <label class="form-label">Date Of Birth<span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <input type="date" class="form-control" required>
+                            <i class="fas fa-calendar input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Contact Number -->
+                    <div class="form-group">
+                        <label class="form-label">Contact Number<span class="required">*</span></label>
+                        <input type="tel" class="form-control" placeholder="Enter contact number" required>
+                    </div>
+
+                    <!-- Outdoor -->
+                    <div class="form-group">
+                        <label class="form-label">Outdoor</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="outdoorYes" name="outdoor" value="yes">
+                                <label for="outdoorYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="outdoorNo" name="outdoor" value="no" checked>
+                                <label for="outdoorNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hospital Indemnity Sale -->
+                    <div class="form-group">
+                        <label class="form-label">Hospital Indemnity Sale</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="hospitalYes" name="hospital" value="yes">
+                                <label for="hospitalYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="hospitalNo" name="hospital" value="no" checked>
+                                <label for="hospitalNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verify -->
+                    <div class="form-group">
+                        <label class="form-label">Verify<span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="verifyYes" name="verify" value="yes" checked>
+                                <label for="verifyYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="verifyNo" name="verify" value="no">
+                                <label for="verifyNo">No, Unverified</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Draw Sick Number -->
+                    <div class="form-group">
+                        <label class="form-label">Draw Sick Number<span class="required">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter draw sick number" required>
+                    </div>
+
+                    <!-- Medicare -->
+                    <div class="form-group">
+                        <label class="form-label">Medicare<span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="medicareYes" name="medicare" value="yes" checked>
+                                <label for="medicareYes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="medicareNo" name="medicare" value="no">
+                                <label for="medicareNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eitan Medicare Number -->
+                    <div class="form-group">
+                        <label class="form-label">Eitan Medicare Number<span class="required">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter medicare number" required>
+                    </div>
+
+                    <!-- Plan A Start Date -->
+                    <div class="form-group">
+                        <label class="form-label">Plan A Start Date<span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <input type="date" class="form-control" required>
+                            <i class="fas fa-calendar input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Plan B Start Date -->
+                    <div class="form-group">
+                        <label class="form-label">Plan B Start Date<span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <input type="date" class="form-control" required>
+                            <i class="fas fa-calendar input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label class="form-label">Age<span class="required">*</span></label>
+                        <input type="number" class="form-control" placeholder="Customer age" required>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group">
+                        <label class="form-label">Address<span class="required">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter address" required>
+                    </div>
+
+                    <!-- State -->
+                    <div class="form-group">
+                        <label class="form-label">State<span class="required">*</span></label>
+                        <select class="form-select" required>
+                            <option value="" selected disabled>Select state</option>
+                            <option value="AL">Alabama</option>
+                            <option value="AK">Alaska</option>
+                            <option value="AZ">Arizona</option>
+                            <option value="CA">California</option>
+                            <option value="FL">Florida</option>
+                            <option value="TX">Texas</option>
+                        </select>
+                    </div>
+
+                    <!-- Zip Code -->
+                    <div class="form-group">
+                        <label class="form-label">Zip Code<span class="required">*</span></label>
+                        <input type="text" class="form-control" placeholder="00000" required>
+                    </div>
+
+                    <!-- Plan Name -->
+                    <div class="form-group">
+                        <label class="form-label">Plan Name<span class="required">*</span></label>
+                        <select class="form-select" required>
+                            <option value="" selected disabled>Select plan</option>
+                            <option value="plan1">Plan 1</option>
+                            <option value="plan2">Plan 2</option>
+                            <option value="plan3">Plan 3</option>
+                        </select>
+                    </div>
+
+                    <!-- Employment Date -->
+                    <div class="form-group">
+                        <label class="form-label">Employment Date<span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <input type="date" class="form-control" required>
+                            <i class="fas fa-calendar input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Case Used -->
+                    <div class="form-group">
+                        <label class="form-label">Case Used<span class="required">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter case" required>
+                    </div>
+
+                    <!-- Name -->
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" placeholder="Doc - Avadon">
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-custom btn-archive">Archive</button>
+                    <button type="button" class="btn btn-custom btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-custom btn-submit">Add Lead</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Hamburger Menu Toggle
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const sidebar = document.getElementById('sidebar');
+
+        if (hamburgerMenu) {
+            hamburgerMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 992) {
+                if (!sidebar.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+
+        // Tab Switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Form Submission
+        document.getElementById('addLeadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Lead added successfully!');
+            // YAHAN APNA FORM SUBMISSION LOGIC LAGAYEN
+        });
+    </script>
+</body>
+</html>

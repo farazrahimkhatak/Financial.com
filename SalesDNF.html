@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNF Entries Retention</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a1e3d, #1a4d7a, #2d6ba5);
+            min-height: 100vh;
+            font-family: Segoe UI, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: linear-gradient(180deg, #0d2744, #1a4d7a);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar.closed {
+            transform: translateX(-100%);
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo-section img {
+            max-width: 140px;
+            margin-bottom: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: #fff;
+            text-decoration: none;
+            opacity: .8;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, .15);
+            opacity: 1;
+            border-left: 4px solid #4a90d9;
+        }
+
+        /* MAIN */
+        .main-content {
+            margin-left: 200px;
+            padding: 20px;
+            transition: .3s;
+        }
+
+        .main-content.full {
+            margin-left: 0;
+        }
+
+        /* HAMBURGER */
+        .hamburger-btn {
+            position: fixed;
+            top: 20px;
+            left: 210px;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #2d6ba5, #4a90d9);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            z-index: 1100;
+        }
+
+        /* HEADER */
+        .header-card {
+            background: rgba(13, 39, 68, .85);
+            padding: 20px;
+            border-radius: 15px;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, .15);
+            padding: 8px 15px;
+            border-radius: 25px;
+        }
+
+        .user-avatar img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+        }
+
+        /* CONTENT */
+        .content-card {
+            background: rgba(26, 77, 122, .35);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .filter-btn {
+            background: #1a4d7a;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+
+        .filter-btn.active {
+            background: #4a90d9;
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        /* TABLE */
+        .table-container {
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            background: #0d3e72;
+            color: #fff;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+        }
+
+        th {
+            background: #0d3e72;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background: #4980b9;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #4a90d9;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="../image/image.logo.png">
+            <img src="../image/NEW WORLD FINANCIAL GROUP (1).png">
+        </div>
+
+        <a class="nav-item" href="DashBord.html"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a class="nav-item" href="Sales.html"><i class="fas fa-chart-line"></i> Sales</a>
+        <a class="nav-item active" href="SalesDNF.html"><i class="fas fa-file-alt"></i> DNF Entries</a>
+        <a class="nav-item" href="Atandes.html"><i class="fas fa-calendar-check"></i> Attendance</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+
+        <button class="hamburger-btn" id="toggleSidebar">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="header-card d-flex justify-content-between align-items-center">
+            <div>
+                <h3>DNF Entries</h3>
+                <small>Showing DNF Entries</small>
+            </div>
+
+            <div class="user-badge">
+                <div class="user-avatar">
+                    <img src="../image/Avatar (1).png">
+                </div>
+                <div>
+                    <strong>Abbas Bangash</strong><br>
+                    <small>Retention</small>
+                </div>
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+        </div>
+
+        <div class="content-card">
+
+            <div class="d-flex justify-content-between mb-3">
+                <div>
+                    <button class="filter-btn active">Medicare</button>
+                    <button class="filter-btn">Final Expense</button>
+                </div>
+                <input class="search-box" placeholder="🔍 Quick Search">
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Caller ID</th>
+                            <th>Customer Name</th>
+                            <th>Sale Date</th>
+                            <th>Customer #</th>
+                            <th>State</th>
+                            <th>Carrier</th>
+                            <th>Closer</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                         <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                         <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                         <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                         <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                         <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                         <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                         <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                         <tr>
+                            <td>001</td>
+                            <td>Ali M Haider</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>LA</td>
+                            <td>Aetna</td>
+                            <td>Ali Raza</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>002</td>
+                            <td>Waseem Khan</td>
+                            <td>02 Dec 25</td>
+                            <td>123456789</td>
+                            <td>OK</td>
+                            <td>Aetna</td>
+                            <td>Salar Khan</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("toggleSidebar").onclick = () => {
+            document.querySelector(".sidebar").classList.toggle("closed");
+            document.querySelector(".main-content").classList.toggle("full");
+        };
+    </script>
+
+</body>
+
+</html>

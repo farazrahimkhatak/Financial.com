@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: #0a1628;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .sidebar {
+            background: #0f1c2e;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .logo-container {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* یہاں آپ اپنا لوگو لگا سکتے ہیں - You can add your logo here */
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #1e3c72;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .nav-item {
+            padding: 12px 25px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            margin: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .main-content {
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+            min-height: 100vh;
+        }
+
+        .header-card {
+            background: rgba(30, 58, 138, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        /* یہاں آپ اپنی تصویر لگا سکتے ہیں - You can add your profile picture here */
+        .profile-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-initials {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .profile-info h6 {
+            margin: 0;
+            font-weight: 600;
+            color: white;
+        }
+
+        .profile-info small {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .filter-btn {
+            background: white;
+            color: #1e40af;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+
+        .filter-btn:not(.active) {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .search-input {
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 15px 10px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .table-container {
+            background: rgba(30, 58, 138, 0.4);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .custom-table {
+            margin: 0;
+            color: white;
+                background-color: #1f2937;
+                /* dark gray / apni pasand ka color */
+                color: #fff;
+            }
+
+        
+
+        .custom-table thead {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .custom-table th {
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            color: white;
+            font-size: 14px;
+        }
+
+        .custom-table td {
+            padding: 15px;
+            vertical-align: middle;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .toggle-switch {
+            width: 45px;
+            height: 24px;
+            background: white;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #3b82f6;
+            border-radius: 50%;
+            top: 3px;
+            right: 3px;
+            transition: all 0.3s;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-view {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .pagination {
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .page-link {
+            border-radius: 8px;
+            margin: 0 3px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .page-link.active {
+            background: white;
+            color: #1e40af;
+        }
+
+        .hamburger {
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .logout-icon {
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <div class="logo-container">
+                    <!-- 
+                    یہاں اپنا لوگو لگائیں / Add your logo here:
+                    <img src="your-logo.png" alt="Logo" style="width: 60px; height: 60px; border-radius: 50%;">
+                    -->
+                    <div class="logo-placeholder">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <div class="logo-text">MAULANA AZAD<br>NATIONAL URDU<br>UNIVERSITY</div>
+                </div>
+
+                <nav>
+                    <a href="Atandes.html" class="nav-item">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="Sales.html" class="nav-item active">
+                        <i class="bi bi-graph-up"></i>
+                        <span>Sales</span>
+                    </a>
+                    <a href="SalesDNF.html" class="nav-item">
+                        <i class="bi bi-clipboard-data"></i>
+                        <span>DNF Entries</span>
+                    </a>
+                    <a href="Atandes.html" class="nav-item">
+                        <i class="bi bi-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 main-content">
+                <div class="header-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-list hamburger"></i>
+                            <div>
+                                <h4 class="mb-1" style="color: white; font-weight: 700;">Sales</h4>
+                                <small style="color: rgba(255, 255, 255, 0.8);">Showing sales</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="profile-section">
+                                <!-- 
+                                یہاں اپنی تصویر لگائیں / Add your profile picture here:
+                                اپنے لیپ ٹاپ سے تصویر کا راستہ دیں
+                                Replace 'your-photo.jpg' with your image path from laptop
+                                -->
+                                <div class="profile-img">
+                                    <!-- Uncomment below line and add your image -->
+                                    <!-- <img src="your-photo.jpg" alt="Profile"> -->
+                                    <div class="profile-initials">AB</div>
+                                </div>
+                                <div class="profile-info">
+                                    <h6>Abbas Bangash</h6>
+                                    <small>Retention</small>
+                                </div>
+                                <i class="bi bi-box-arrow-right logout-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <button class="filter-btn active">Medicare</button>
+                        <button class="filter-btn">Final Expense</button>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="search-wrapper">
+                            <i class="bi bi-search search-icon"></i>
+                            <input type="search" class="search-input" placeholder="Quick Search">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Caller ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Sale Date <i class="bi bi-arrow-down"></i></th>
+                                    <th>Customer #</th>
+                                    <th>State</th>
+                                    <th>Carrier</th>
+                                    <th>Closer</th>
+                                    <th>Contacted</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>001</td>
+                                    <td>Ali M Haider</td>
+                                    <td>02, Dec 25</td>
+                                    <td>123456789123</td>
+                                    <td>LA</td>
+                                    <td>Aetna</td>
+                                    <td>Ali Raza</td>
+                                    <td>
+                                        <div class="toggle-switch"></div>
+                                    </td>
+                                    <td>
+                                        <button class="action-btn btn-view"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>002</td>
+                                    <td>Waseem Khan</td>
+                                    <td>02, Dec 25</td>
+                                    <td>123456789123</td>
+                                    <td>OK</td>
+                                    <td>Aetna</td>
+                                    <td>Salar Khan</td>
+                                    <td>
+                                        <div class="toggle-switch"></div>
+                                    </td>
+                                    <td>
+                                        <button class="action-btn btn-view"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>003</td>
+                                    <td>Jamal Ali Haidri</td>
+                                    <td>02, Dec 25</td>
+                                    <td>123456789123</td>
+                                    <td>TN</td>
+                                    <td>Aetna</td>
+                                    <td>Abbas Khan</td>
+                                    <td>
+                                        <div class="toggle-switch"></div>
+                                    </td>
+                                    <td>
+                                        <button class="action-btn btn-view"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>004</td>
+                                    <td>Qasim Shah</td>
+                                    <td>02, Dec 25</td>
+                                    <td>123456789123</td>
+                                    <td>IL</td>
+                                    <td>Aetna</td>
+                                    <td>Ali Raza</td>
+                                    <td>
+                                        <div class="toggle-switch"></div>
+                                    </td>
+                                    <td>
+                                        <button class="action-btn btn-view"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>005</td>
+                                    <td>Evie Khan</td>
+                                    <td>02, Dec 25</td>
+                                    <td>123456789123</td>
+                                    <td>WI</td>
+                                    <td>Aetna</td>
+                                    <td>Abbas Khan</td>
+                                    <td>
+                                        <div class="toggle-switch"></div>
+                                    </td>
+                                    <td>
+                                        <button class="action-btn btn-view"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>006</td>
+                                    <td>Obaid Syed</td>
+                                    <td>02, Dec 25</td>
+                                    <td>123456789123</td>
+                                    <td>OK</td>
+                                    <td>Aetna</td>
+                                    <td>Ali Raza</td>
+                                    <td>
+                                        <div class="toggle-switch"></div>
+                                    </td>
+                                    <td>
+                                        <button class="action-btn btn-view"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <nav>
+                            <ul class="pagination">
+                                <li class="page-item">
+                                    <a class="page-link" href="#"><i class="bi bi-chevron-left"></i> Previous</a>
+                                </li>
+                                <li class="page-item"><a class="page-link active" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#">...</a></li>
+                                <li class="page-item"><a class="page-link" href="#">8</a></li>
+                                <li class="page-item"><a class="page-link" href="#">9</a></li>
+                                <li class="page-item"><a class="page-link" href="#">10</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next <i class="bi bi-chevron-right"></i></a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

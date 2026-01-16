@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Lead - Carrier Booking</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: rgba(10, 25, 47, 0.95);
+            padding: 20px 0;
+            transition: all 0.3s;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar.collapsed {
+            left: -250px;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h5 {
+            color: #4a9eff;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            padding: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            gap: 15px;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(74, 158, 255, 0.2);
+            color: white;
+            border-left: 3px solid #4a9eff;
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            font-size: 16px;
+        }
+
+        .hamburger {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            z-index: 1001;
+            background: rgba(74, 158, 255, 0.3);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hamburger:hover {
+            background: rgba(74, 158, 255, 0.5);
+        }
+
+        .container-main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            margin-left: 270px;
+            transition: all 0.3s;
+        }
+
+        .container-main.expanded {
+            margin-left: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h4 {
+            color: white;
+            margin: 0;
+        }
+
+        .user-info {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            color:white;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(74, 158, 255, 0.3);
+        }
+
+        .form-label {
+            color: #a8c5e6;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control,
+        .form-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4a9eff;
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(74, 158, 255, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-select option {
+            background: #16213e;
+            color: white;
+        }
+
+        .btn-tabs {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-right: 10px;
+        }
+
+        .btn-tabs.active {
+            background: white;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .radio-group label {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 8px;
+        }
+
+        .btn-submit {
+            background: #4a9eff;
+            border: none;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 8px;
+        }
+
+        .btn-submit:hover {
+            background: #3a8eef;
+        }
+
+        .form-check-input:checked {
+            background-color: #4a9eff;
+            border-color: #4a9eff;
+        }
+
+        input[type="radio"] {
+            accent-color: #4a9eff;
+        }
+
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hamburger Button -->
+    <button class="hamburger" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../image/image.logo.png" />
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="AddLeadMM.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="UserManagement.html"><i class="fas fa-user-plus"></i> Use Management</a></li>
+            <li><a href="AddLeadTT1.html"><i class="fas fa-tasks"></i> Add Lead</a></li>
+            <li><a href="Sales.html"><i class="fas fa-list"></i> Sales</a></li>
+            <li><a href="SalesDNF.html"><i class="fas fa-folder"></i> DNF Entries</a></li>
+            <li><a href="Atandes.html"><i class="fas fa-chart-line"></i> Attendance</a></li>
+
+        </ul>
+    </div>
+
+    <div class="container-main" id="mainContent">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h4>Add Lead</h4>
+                <small style="color: rgba(255,255,255,0.7);">final Expense Lead</small>
+                </div>
+                <div class="user-info">
+                    <img src="/image/Avatar (1).png">
+                    <div class="user-name" style="display:flex; flex-direction:column; line-height:1.2;">
+                        <span>Abbas Bangash</span>
+                        <small style="color: rgba(255,255,255,0.7); font-size:0.85rem;">Admin</small>
+                    </div>
+                
+                    <img src="/image/Logout--Streamline-Carbon (1).png" alt="Laptop" style="width:32px; height:32px;">
+                
+                </div>
+                </div>
+
+        <!-- Tabs -->
+        <div class="mb-4">
+            <button class="btn btn-tabs active">Medicare</button>
+            <button class="btn btn-tabs">Final Expense</button>
+        </div>
+
+        <!-- Form -->
+        <div class="form-container">
+            <!-- General Information -->
+            <div class="section-title">General Information</div>
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Sale Customer Type <span class="text-danger">*</span></label>
+                    <select class="form-select">
+                        <option> select Customer type</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Contact Number <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" placeholder="Enter contact number">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                    <select class="form-select">
+                        <option>Distributor Contact</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" placeholder="Enter email here">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Identity</label>
+                    <input type="text" class="form-control" placeholder="Enter identity">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">CNIC/FRN</label>
+                    <input type="text" class="form-control" placeholder="XXXXX-XXXXXXX-X">
+                </div>
+            </div>
+
+            <!-- Character Name -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Character Name</label>
+                    <input type="text" class="form-control" placeholder="Enter character name">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" placeholder="Enter email">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Enter mobile number">
+                        <button class="btn btn-icon"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Contact Role</label>
+                    <input type="text" class="form-control" placeholder="Enter role">
+                </div>
+            </div>
+
+            <!-- Date Info -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Date Info</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Date Added</label>
+                    <input type="date" class="form-control">
+                </div>
+            </div>
+
+            <!-- Address -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Address 01</label>
+                    <input type="text" class="form-control" placeholder="Enter address">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">C.I.D</label>
+                    <input type="text" class="form-control" placeholder="Enter CID">
+                </div>
+            </div>
+
+            <!-- Work -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Work</label>
+                    <input type="text" class="form-control" placeholder="Enter work">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Pin Code</label>
+                    <input type="text" class="form-control" placeholder="Enter pin code">
+                </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="row mb-4">
+                <div class="col-12 mb-3">
+                    <label class="form-label">Gender</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="gender" value="male" checked> Male
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="female"> Female
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lead By & Source -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Lead By</label>
+                    <select class="form-select">
+                        <option>Select Lead Source</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Source</label>
+                    <input type="text" class="form-control" placeholder="Enter source">
+                </div>
+            </div>
+
+            <!-- Image/Address -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Image/Address</label>
+                    <input type="file" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Inspection/Address</label>
+                    <input type="text" class="form-control" placeholder="Enter address">
+                </div>
+            </div>
+
+            <!-- Health Insurance -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Health Insurance No</label>
+                    <select class="form-select">
+                        <option>Select Insurance</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Health Conditions No</label>
+                    <input type="text" class="form-control" placeholder="Enter conditions">
+                </div>
+            </div>
+
+            <!-- Telephone -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Telephone</label>
+                    <input type="tel" class="form-control" placeholder="Enter telephone">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Registration No</label>
+                    <input type="text" class="form-control" placeholder="Enter registration">
+                </div>
+            </div>
+
+            <!-- Booking A Carrier Section -->
+            <div class="section-title mt-5">Booking A Carrier</div>
+
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">PickUp At</label>
+                    <select class="form-select">
+                        <option>Select Location</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Destination</label>
+                    <select class="form-select">
+                        <option>Select Destination</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Time Name</label>
+                    <input type="text" class="form-control" placeholder="Enter time name">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Book Address</label>
+                    <input type="text" class="form-control" placeholder="Enter address">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Trucking Number</label>
+                    <input type="text" class="form-control" placeholder="Enter tracking number">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Freight At Arrival</label>
+                    <input type="text" class="form-control" placeholder="Enter freight info">
+                </div>
+            </div>
+
+            <!-- Customer Eligibility -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Customer Eligibility</label>
+                    <select class="form-select">
+                        <option>Select Eligibility</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Work Account Number</label>
+                    <input type="text" class="form-control" placeholder="Enter account number">
+                </div>
+            </div>
+
+            <!-- Invoiced Total & Account Number -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Invoiced Total</label>
+                    <input type="text" class="form-control" placeholder="Enter total">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Account Number</label>
+                    <input type="text" class="form-control" placeholder="Enter account">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Coverage Name</label>
+                    <input type="text" class="form-control" placeholder="Enter name">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Type</label>
+                    <input type="text" class="form-control" placeholder="Enter type">
+                </div>
+            </div>
+
+            <!-- ZIP -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">ZIP</label>
+                    <input type="text" class="form-control" placeholder="Enter ZIP">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">SSN/EINng</label>
+                    <input type="text" class="form-control" placeholder="Enter SSN/EIN">
+                </div>
+            </div>
+
+            <!-- Child Count -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Child Count</label>
+                    <input type="number" class="form-control" placeholder="0">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Parent/Child Code</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Enter code">
+                        <button class="btn btn-icon"><i class="fas fa-calendar"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Number (Repeat) -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Account Number</label>
+                    <select class="form-select">
+                        <option>Select Account</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Player Section -->
+            <div class="section-title mt-5">Player</div>
+            <div class="row mb-4">
+                <div class="col-12 mb-3">
+                    <label class="form-label">Select Card</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="card" value="yes" checked> Yes
+                        </label>
+                        <label>
+                            <input type="radio" name="card" value="no"> No
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demolitions Section -->
+            <div class="section-title">Demolitions</div>
+            <div class="row mb-4">
+                <div class="col-12 mb-3">
+                    <label class="form-label">Add Description</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="description" value="yes"> Yes
+                        </label>
+                        <label>
+                            <input type="radio" name="description" value="no" checked> No
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Section -->
+            <div class="section-title">Notes</div>
+            <div class="row mb-4">
+                <div class="col-12 mb-3">
+                    <label class="form-label">Add Notes</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="notes" value="yes"> Yes
+                        </label>
+                        <label>
+                            <input type="radio" name="notes" value="no" checked> No
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-end mt-5">
+                <button class="btn btn-cancel me-3">Cancel</button>
+                <button class="btn btn-submit">Add Lead</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        }
+    </script>
+</body>
+
+</html>

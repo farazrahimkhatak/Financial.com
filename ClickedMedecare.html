@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare Carriers Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            min-height: 100vh;
+        }
+
+        .dashboard-wrapper {
+            background: linear-gradient(135deg, #286aac 0%, #3278b4 50%, #2563a8 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(81, 149, 226, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(52, 152, 219, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: rgba(48, 118, 189, 0.95);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+            padding: 1.5rem 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+       
+        .logo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Logo container (image + text) */
+        .logo-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            /* space between logo & text image */
+        }
+
+        /* Logo image */
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        /* Text image below logo */
+        .text-logo {
+            width: auto;
+            height: 20px;
+            margin-top: 60px;
+            margin-left: -140px;
+            object-fit: contain;
+        }
+
+        /* Hamburger icon */
+        .hamburger-icon {
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.3rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #4a90e2;
+        }
+
+        .sidebar-menu i {
+            font-size: 1rem;
+            width: 20px;
+        }
+
+        /* Check Out Button */
+        .checkout-btn {
+            margin: 2rem 1.5rem;
+            background: white;
+            color: #0a3d62;
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .checkout-btn i {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0a3d62;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .welcome-text h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .welcome-text p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid white;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info h6 {
+            color: white;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Dashboard Content Grid */
+        .dashboard-grid {
+            display: grid;
+            /* grid-template-columns: 1fr 2fr 1fr; */
+             grid-template-columns: repeat(3, minmax(60px, 1fr ));
+            gap: 1.5rem;
+        }
+
+        /* Stats Card */
+        .stat-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 12px;
+            transition: all 0.3s ease;
+            width: 200px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .stat-value {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1;
+            margin-top: 6px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            margin-top: 0.5rem;
+        }
+
+        .stat-sublabel {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 11px;
+        }
+
+        /* Carriers List Card */
+        .carriers-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .carriers-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .carriers-header h5 {
+            color: white;
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .carriers-count {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .close-icon {
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .close-icon:hover {
+            color: white;
+        }
+
+        /* Carriers List */
+        .carriers-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .carriers-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .carriers-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .carriers-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .carrier-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .carrier-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .carrier-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .carrier-number {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            min-width: 20px;
+        }
+
+        .carrier-name {
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .carrier-value {
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .quick-actions h6 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                width: 280px;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-2 p-0">
+                    <div class="sidebar" id="sidebar">
+                         <div class="logo">
+                            <img src="/image/image.logo.png" alt="Logo" class="logo-img">
+                            <div class="text-logo">
+                             <img src="/image/NEW WORLD FINANCIAL GROUP (1).png">
+                             </div>
+                            <i class="fas fa-bars hamburger-icon" id="hamburgerMenu"></i>
+                        </div> 
+
+
+                        <ul class="sidebar-menu">
+                            <li>
+                                <a href="ClickedMedecare.html" class="active">
+                                    <i class="fas fa-th-large"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="AddLeadMedicareArchive.html">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Add Lead</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="Sales.html">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Sales</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="SalesDNF.html">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>DNF Entries</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="Atandes.html">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>Attendance</span>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="checkout-btn">
+                            <i class="fas fa-barcode"></i>
+                            <div>Check Out</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-lg-10">
+                    <div class="main-content">
+                        <!-- Top Bar -->
+                        <div class="top-bar">
+                            <div class="welcome-text">
+                                <h4>Welcome Back, 👋</h4>
+                                <p>Here's what's happening today.</p>
+                            </div>
+
+                            <div class="user-profile">
+                                <div class="user-avatar">
+                                    <img src="/image/Avatar (1).png">
+                                </div>
+                                <div class="user-info">
+                                    <h6>Asim Raheeem</h6>
+                                </div>
+                                <img src="/image/Logout--Streamline-Carbon (1).png">
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Grid -->
+                        <div class="dashboard-grid">
+                            <!-- Hours Card -->
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">20</div>
+                                <div class="stat-label">Hours</div>
+                                <div class="stat-sublabel">This Month</div>
+                            </div>
+                        </div>
+
+                         <div class="dashboard-grid">
+                            <!-- Hours Card -->
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">20</div>
+                                <div class="stat-label">Hours</div>
+                                <div class="stat-sublabel">This Month</div>
+                            </div>
+                        </div>
+
+                         <div class="dashboard-grid">
+                            <!-- Hours Card -->
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">20</div>
+                                <div class="stat-label">Hours</div>
+                                <div class="stat-sublabel">This Month</div>
+                            </div>
+                        </div>
+
+                         <div class="dashboard-grid">
+                            <!-- Hours Card -->
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">20</div>
+                                <div class="stat-label">Hours</div>
+                                <div class="stat-sublabel">This Month</div>
+                            </div>
+                        </div>
+
+                            <!-- Carriers List -->
+                            <div class="carriers-card">
+                                <div class="carriers-header">
+                                    <h5>Carriers <span class="carriers-count">Medicare</span></h5>
+                                    <i class="fas fa-times close-icon"></i>
+                                </div>
+                                <ul class="carriers-list">
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">1.</span>
+                                            <span class="carrier-name">Aetna</span>
+                                        </div>
+                                        <span class="carrier-value">100</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">2.</span>
+                                            <span class="carrier-name">Ambetter</span>
+                                        </div>
+                                        <span class="carrier-value">200</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">3.</span>
+                                            <span class="carrier-name">Baltimore Life</span>
+                                        </div>
+                                        <span class="carrier-value">300</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">4.</span>
+                                            <span class="carrier-name">Cica Life</span>
+                                        </div>
+                                        <span class="carrier-value">400</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">5.</span>
+                                            <span class="carrier-name">Devoted</span>
+                                        </div>
+                                        <span class="carrier-value">500</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">6.</span>
+                                            <span class="carrier-name">Heartland National</span>
+                                        </div>
+                                        <span class="carrier-value">600</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">7.</span>
+                                            <span class="carrier-name">Humana</span>
+                                        </div>
+                                        <span class="carrier-value">300</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">8.</span>
+                                            <span class="carrier-name">Mutual</span>
+                                        </div>
+                                        <span class="carrier-value">200</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">9.</span>
+                                            <span class="carrier-name">United Healthcare</span>
+                                        </div>
+                                        <span class="carrier-value">100</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">10.</span>
+                                            <span class="carrier-name">United Healthcare</span>
+                                        </div>
+                                        <span class="carrier-value">200</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">11.</span>
+                                            <span class="carrier-name">WellCare</span>
+                                        </div>
+                                        <span class="carrier-value">300</span>
+                                    </li>
+                                    <li class="carrier-item">
+                                        <div class="carrier-info">
+                                            <span class="carrier-number">12.</span>
+                                            <span class="carrier-name">Zina Health Care</span>
+                                        </div>
+                                        <span class="carrier-value">200</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+
+                            <!-- DNF Card -->
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-file-invoice"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">DNF</div>
+                                <div class="stat-sublabel">Final Expense Sales</div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <h6>Quick Actions</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const sidebar = document.getElementById('sidebar');
+
+        hamburgerMenu.addEventListener('click', function (e) {
+            e.stopPropagation();
+            sidebar.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function (e) {
+            if (window.innerWidth <= 992) {
+                if (!sidebar.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+
+        // Close carriers card
+        document.querySelector('.close-icon').addEventListener('click', function () {
+            this.closest('.carriers-card').style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>

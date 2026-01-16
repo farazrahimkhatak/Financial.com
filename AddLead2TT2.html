@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Lead Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #0d47a1 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            z-index: 0;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -200px;
+            right: -200px;
+            z-index: 0;
+        }
+
+        .sidebar {
+            background: rgba(13, 71, 161, 0.5);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            width: 250px;
+            z-index: 100;
+        }
+
+        .logo-container {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav-menu {
+            padding: 10px 15px;
+        }
+
+        .nav-item {
+            padding: 10px 15px;
+            margin: 5px 0;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            width: 25px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-header {
+            background: rgba(13, 71, 161, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+        }
+
+        .user-profile {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 5px 15px 5px 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d47a1;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .tab-buttons .btn {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            background: transparent;
+            margin-right: 10px;
+        }
+
+        .tab-buttons .btn.active {
+            background: white;
+            color: #0d47a1;
+            border-color: white;
+        }
+
+        .section-header {
+            background: transparent;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 15px 0;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .section-header:hover {
+            opacity: 0.8;
+        }
+
+        .form-label {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            background: rgba(21, 101, 192, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(21, 101, 192, 0.6);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            box-shadow: none;
+        }
+
+        .form-select option {
+            background: #0d47a1;
+            color: white;
+        }
+
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            background: transparent;
+        }
+
+        .form-check-input:checked {
+            background-color: white;
+            border-color: white;
+        }
+
+        .form-check-label {
+            color: white;
+            margin-left: 8px;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 10px 30px;
+        }
+
+        .btn-submit {
+            background: white;
+            color: #0d47a1;
+            padding: 10px 30px;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background: rgba(255, 255, 255, 0.9);
+            color: #0d47a1;
+        }
+
+        .collapse-icon {
+            transition: transform 0.3s;
+        }
+
+        .collapsed .collapse-icon {
+            transform: rotate(-90deg);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <img src="/Image/image.logo.png">
+        </div>
+        
+        <div class="nav-menu">
+            <a href="AddLead2TT2html" class="nav-item">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="UserManagement.html" class="nav-item">
+                <i class="bi bi-folder"></i>
+                <span>Files Management</span>
+            </a>
+            <a href="AddLeadTT1.html" class="nav-item active">
+                <i class="bi bi-person"></i>
+                <span>Lead</span>
+            </a>
+            <a href="SalesRtanion.html" class="nav-item">
+                <i class="bi bi-file-text"></i>
+                <span>CRF Entries</span>
+            </a>
+            <a href="Atandes.html" class="nav-item">
+                <i class="bi bi-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link text-white p-0"><i class="bi bi-list fs-4"></i></button>
+                    <h4 class="text-white mb-0">Add Lead</h4>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <img src="/Image/Avatar (1).png">
+                        </div>
+                        <div>
+                            <div class="text-white" style="font-size: 14px; font-weight: 500;">Adina Bengah</div>
+                            <div class="text-white" style="font-size: 11px; opacity: 0.8;">Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="tab-buttons mb-4">
+                <button class="btn">Merchant</button>
+                <button class="btn active">Lead / Agent</button>
+            </div>
+
+            <div class="mb-4">
+                <button class="section-header" type="button" data-bs-toggle="collapse" data-bs-target="#generalInfo">
+                    <span>General Information</span>
+                    <i class="bi bi-chevron-down collapse-icon"></i>
+                </button>
+                <div class="collapse show" id="generalInfo">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Date Created*</label>
+                            <select class="form-select">
+                                <option>Lead Capture Date</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Place of Birth</label>
+                            <input type="text" class="form-control" placeholder="Enter place of birth">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Number*</label>
+                            <input type="text" class="form-control" placeholder="Enter contact number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Secondary Contact</label>
+                            <input type="text" class="form-control" placeholder="Enter secondary contact number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Whatsapp*</label>
+                            <input type="text" class="form-control" placeholder="Enter whatsapp">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email*</label>
+                            <input type="text" class="form-control" placeholder="Enter height">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Customer Name*</label>
+                            <input type="text" class="form-control" placeholder="Enter customer name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="Enter email">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Date of Birth*</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Customer Age</label>
+                            <input type="number" class="form-control" placeholder="0">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">SNP*</label>
+                            <input type="text" class="form-control" placeholder="Enter SNP">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" placeholder="Enter address">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">ID Aadhar ID</label>
+                            <input type="text" class="form-control" placeholder="Enter aadhar ID or NIC">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" placeholder="Enter city">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">State*</label>
+                            <select class="form-select">
+                                <option>Select a state</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Zip Code</label>
+                            <input type="text" class="form-control" placeholder="Enter zip code">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Gender*</label>
+                            <div class="d-flex gap-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="male" checked>
+                                    <label class="form-check-label" for="male">Male</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="female">
+                                    <label class="form-check-label" for="female">Female</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Marital Status</label>
+                            <select class="form-select">
+                                <option>Select marital status</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Spouse Name</label>
+                            <input type="text" class="form-control" placeholder="Enter spouse name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Hospital Address</label>
+                            <input type="text" class="form-control" placeholder="Enter hospital address">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Physician Name</label>
+                            <input type="text" class="form-control" placeholder="Enter physician name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Health Condition</label>
+                            <select class="form-select">
+                                <option>Select health condition</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Twaset Ownership</label>
+                            <input type="text" class="form-control" placeholder="Enter twaset ownership type">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Medications</label>
+                            <select class="form-select">
+                                <option>Select medications</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Medications Note</label>
+                            <input type="text" class="form-control" placeholder="Enter medications note">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <button class="section-header" type="button" data-bs-toggle="collapse" data-bs-target="#bankingInfo">
+                    <span>Banking and Carrier</span>
+                    <i class="bi bi-chevron-down collapse-icon"></i>
+                </button>
+                <div class="collapse show" id="bankingInfo">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Plan Name*</label>
+                            <select class="form-select">
+                                <option>Select plan name</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Backup Plan</label>
+                            <select class="form-select">
+                                <option>Select plan name</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Bank Name</label>
+                            <input type="text" class="form-control" placeholder="Enter bank name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Bank Address</label>
+                            <input type="text" class="form-control" placeholder="Enter bank address">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Routing Number</label>
+                            <input type="text" class="form-control" placeholder="Enter routing number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Direct Number</label>
+                            <input type="text" class="form-control" placeholder="Enter direct number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Customer Eligibility*</label>
+                            <select class="form-select">
+                                <option>Select customer eligibility</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Bank Account Number</label>
+                            <input type="text" class="form-control" placeholder="Enter bank account number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Account Type</label>
+                            <select class="form-select">
+                                <option>Select account type</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Account Verified By</label>
+                            <input type="text" class="form-control" placeholder="Account verified by">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Loan*</label>
+                            <input type="text" class="form-control" placeholder="Enter loan number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Coverage Status</label>
+                            <input type="text" class="form-control" placeholder="Select coverage status">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">PIT</label>
+                            <input type="text" class="form-control" placeholder="Enter pit number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Kit Miling</label>
+                            <input type="text" class="form-control" placeholder="Enter kit mailing">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Initial Draft Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Mature Draft Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Select Processor Status*</label>
+                            <select class="form-select">
+                                <option>Select processor status</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <button class="section-header" type="button" data-bs-toggle="collapse" data-bs-target="#payorInfo">
+                    <span>Payor</span>
+                    <i class="bi bi-chevron-down collapse-icon"></i>
+                </button>
+                <div class="collapse show" id="payorInfo">
+                    <div class="mb-3">
+                        <label class="form-label">Select payor*</label>
+                        <div class="d-flex gap-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payor" id="self">
+                                <label class="form-check-label" for="self">Self</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payor" id="attorney" checked>
+                                <label class="form-check-label" for="attorney">Attorney</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Payor Name</label>
+                            <input type="text" class="form-control" placeholder="Enter payor name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Payor SSN</label>
+                            <input type="text" class="form-control" placeholder="Enter payor SSN">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Payor DOB</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Payor Address</label>
+                            <input type="text" class="form-control" placeholder="Enter payor address">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <button class="section-header" type="button" data-bs-toggle="collapse" data-bs-target="#beneficiariesInfo">
+                    <span>Beneficiaries</span>
+                    <i class="bi bi-chevron-down collapse-icon"></i>
+                </button>
+                <div class="collapse show" id="beneficiariesInfo">
+                    <div class="mb-3">
+                        <label class="form-label">Add Beneficiary*</label>
+                        <div class="d-flex gap-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="beneficiary" id="benYes" checked>
+                                <label class="form-check-label" for="benYes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="beneficiary" id="benNo">
+                                <label class="form-check-label" for="benNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Beneficiary Information</label>
+                            <input type="text" class="form-control" placeholder="Enter beneficiary information">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Beneficiary Name</label>
+                            <input type="text" class="form-control" placeholder="Enter beneficiary name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Beneficiary Relation</label>
+                            <select class="form-select">
+                                <option>Select beneficiary relation</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Beneficiary DOB</label>
+                            <input type="date" class="form-control">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <button class="section-header" type="button" data-bs-toggle="collapse" data-bs-target="#noteInfo">
+                    <span>Note</span>
+                    <i class="bi bi-chevron-down collapse-icon"></i>
+                </button>
+                <div class="collapse show" id="noteInfo">
+                    <div class="mb-3">
+                        <label class="form-label">Add Notes*</label>
+                        <div class="d-flex gap-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="notes" id="notesYes" checked>
+                                <label class="form-check-label" for="notesYes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="notes" id="notesNo">
+                                <label class="form-check-label" for="notesNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <textarea class="form-control" placeholder="Enter beneficiary save as fields..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-5">
+                <button class="btn btn-cancel">Cancel</button>
+                <button class="btn btn-submit">+ Add Another</button>
+                <button class="btn btn-submit">Add Lead</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('[data-bs-toggle="collapse"]').forEach(function(button) {
+            button.addEventListener('click', function() {
+                this.classList.toggle('collapsed');
+            });
+        });
+    </script>
+</body>
+</html>
